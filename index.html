@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro diciembre juntos ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <p class="eyebrow">UN DICIEMBRE MUY ESPECIAL</p>
+    <div class="holly">🎄</div>
+    <h1>Nuestro diciembre juntos</h1>
+    <p class="intro">
+      24 días, 24 sorpresas y una historia que me encanta vivir contigo.
+    </p>
+    <div class="gold-line"></div>
+    <p class="small-text">Cada día tienes un regalito esperándote...</p>
+  </header>
+
+  <main>
+    <section class="calendar-section">
+      <p class="eyebrow">CALENDARIO DE ADVIENTO</p>
+      <h2>Un regalo para cada día ❤️</h2>
+      <p class="instruction">
+        Pulsa en la cajita del día correspondiente para descubrir tu sorpresa.
+      </p>
+      <div class="calendar" id="calendar"></div>
+      <p class="footer-message">
+        Hecho especialmente para ti, con todo mi cariño. ❤️
+      </p>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeModal">×</button>
+      <div class="modal-icon">🎁</div>
+      <p class="eyebrow" id="modalDay"></p>
+      <h2 id="modalTitle"></h2>
+      <div class="gold-line"></div>
+      <p id="modalMessage"></p>
+      <img id="modalPhoto" alt="Un recuerdo especial" hidden>
+      <p class="signature">Con amor, ❤️</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Feliz Navidad, mi persona favorita. 🎄</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
