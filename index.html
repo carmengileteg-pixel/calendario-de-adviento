@@ -2,55 +2,209 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuestro diciembre juntos ❤️</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Adviento de Livan ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;text-align:center;
+ font-family:Georgia,serif;color:#fff4df;
+ background:linear-gradient(145deg,#09291d,#185437,#651e2b);
+ overflow-x:hidden
+}
+header{padding:35px 15px 15px}
+h1{font-size:clamp(34px,8vw,55px);color:#f4d58e;margin:15px}
+.subtitle{line-height:1.7}
+.intro{
+ max-width:470px;margin:25px auto;padding:20px;
+ border:1px solid #e8ca85;border-radius:18px;
+ background:#ffffff12;line-height:1.8
+}
+.calendar{
+ max-width:700px;margin:25px auto 45px;padding:12px;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px
+}
+.day{
+ min-height:100px;border:2px solid #e8ca85;border-radius:15px;
+ background:linear-gradient(145deg,#fff0d3,#dfbd7d);
+ color:#17412c;font-size:26px;cursor:pointer;
+ font-family:Georgia,serif;box-shadow:0 5px 12px #0005;
+ transition:.25s
+}
+.day:nth-child(3n){background:#a52c3b;color:white}
+.day:nth-child(3n+1){background:#236343;color:white}
+.day:hover{transform:translateY(-5px) scale(1.04)}
+.day span{display:block;font-size:11px;margin-top:6px}
+footer{padding:30px;background:#071e15;color:#f4d58e}
+.modal{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:20;justify-content:center;align-items:center;padding:15px
+}
+.content{
+ background:#fff3df;color:#17412c;width:100%;max-width:440px;
+ max-height:88vh;overflow:auto;padding:25px;border-radius:22px;
+ border:3px solid #e8ca85;animation:appear .3s
+}
+.content h2{color:#a52c3b}
+.content p{font-size:17px;line-height:1.8;white-space:pre-line}
+.content img,.content video{
+ width:100%;max-height:350px;object-fit:contain;border-radius:12px
+}
+.content a{
+ display:inline-block;background:#a52c3b;color:white;
+ text-decoration:none;padding:12px 20px;border-radius:25px
+}
+.close{
+ background:#17412c;color:white;border:0;border-radius:25px;
+ padding:12px 23px;margin-top:15px;cursor:pointer
+}
+.snow{
+ position:fixed;top:-20px;pointer-events:none;z-index:10;
+ animation:fall linear infinite
+}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+@keyframes appear{
+ from{transform:scale(.8);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+@media(max-width:450px){
+ .calendar{gap:8px}.day{min-height:78px;font-size:22px}
+}
+</style>
 </head>
 <body>
 
-  <header class="hero">
-    <p class="eyebrow">UN DICIEMBRE MUY ESPECIAL</p>
-    <div class="holly">🎄</div>
-    <h1>Nuestro diciembre juntos</h1>
-    <p class="intro">
-      24 días, 24 sorpresas y una historia que me encanta vivir contigo.
-    </p>
-    <div class="gold-line"></div>
-    <p class="small-text">Cada día tienes un regalito esperándote...</p>
-  </header>
+<header>
+<div style="font-size:30px">🎄 ❄️ 🎅</div>
+<h1>El Adviento de Livan</h1>
+<p class="subtitle">
+24 días llenos de magia, recuerdos y sorpresas. ❤️
+</p>
+<div class="intro">
+🎁 Para Livan 🎁<br><br>
+He preparado algo muy especial para ti.
+Cada día encontrarás una pequeña sorpresa,
+un recuerdo o una razón para sonreír.<br><br>
+Espero que te guste tanto como a mí prepararlo.
+Te quiero muchísimo. ❤️
+</div>
+<p style="color:#f4d58e">✨ 24 DÍAS · 24 REGALITOS ✨</p>
+</header>
 
-  <main>
-    <section class="calendar-section">
-      <p class="eyebrow">CALENDARIO DE ADVIENTO</p>
-      <h2>Un regalo para cada día ❤️</h2>
-      <p class="instruction">
-        Pulsa en la cajita del día correspondiente para descubrir tu sorpresa.
-      </p>
-      <div class="calendar" id="calendar"></div>
-      <p class="footer-message">
-        Hecho especialmente para ti, con todo mi cariño. ❤️
-      </p>
-    </section>
-  </main>
+<main>
+<div class="calendar" id="calendar"></div>
+</main>
 
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-content">
-      <button class="close" id="closeModal">×</button>
-      <div class="modal-icon">🎁</div>
-      <p class="eyebrow" id="modalDay"></p>
-      <h2 id="modalTitle"></h2>
-      <div class="gold-line"></div>
-      <p id="modalMessage"></p>
-      <img id="modalPhoto" alt="Un recuerdo especial" hidden>
-      <p class="signature">Con amor, ❤️</p>
-    </div>
-  </div>
+<footer>
+🎄 Feliz Navidad, Livan 🎄<br>
+Mi regalo favorito siempre serás tú. ❤️
+</footer>
 
-  <footer>
-    <p>Feliz Navidad, mi persona favorita. 🎄</p>
-  </footer>
+<div class="modal" id="modal">
+<div class="content">
+<div id="emoji" style="font-size:42px">🎁</div>
+<h2 id="title"></h2>
+<div id="body"></div>
+<button class="close" onclick="closeModal()">Cerrar ❤️</button>
+</div>
+</div>
 
-  <script src="script.js"></script>
+<script>
+const surprises = [
+{emoji:"💌",title:"Una carta para ti",type:"message",text:"Livan, empieza diciembre y quería hacer algo diferente para ti. Espero que cada día encuentres una razón más para sonreír. Te quiero muchísimo. ❤️"},
+{emoji:"📸",title:"Un recuerdo nuestro",type:"photo",text:"Una de mis fotos favoritas contigo. ❤️",image:"images/foto1.jpg"},
+{emoji:"🎵",title:"Nuestra canción",type:"song",text:"Esta canción siempre me recuerda a nosotros.",url:"https://www.youtube.com/"},
+{emoji:"🎁",title:"Un plan juntos",type:"message",text:"Hoy tienes una cita conmigo. Tú y yo, una tarde especial y muchos momentos bonitos."},
+{emoji:"💝",title:"Tu primer cupón",type:"coupon",text:"VALE POR: Una tarde de abrazos, besos y mimos. Canjeable cuando quieras. ❤️"},
+{emoji:"📸",title:"Nuestra sonrisa",type:"photo",text:"Porque me encanta verte feliz.",image:"images/foto2.jpg"},
+{emoji:"💌",title:"Lo que más me gusta de ti",type:"message",text:"Me encanta tu forma de ser, cómo me haces reír y todos esos pequeños detalles que te hacen tan especial."},
+{emoji:"🎬",title:"Un vídeo especial",type:"video",text:"Un recuerdo nuestro que quiero guardar siempre.",video:"videos/video1.mp4"},
+{emoji:"🎵",title:"Una canción para ti",type:"song",text:"Dale al play y piensa en nosotros.",url:"https://www.youtube.com/"},
+{emoji:"🎁",title:"Nuestra próxima aventura",type:"message",text:"Tenemos pendiente una aventura juntos. Hoy puedes elegir qué hacemos."},
+{emoji:"💝",title:"Un cupón especial",type:"coupon",text:"VALE POR: Una cita sorpresa organizada por mí. ¡No vale preguntar dónde vamos!"},
+{emoji:"📸",title:"Un momento bonito",type:"photo",text:"Otro recuerdo que guardo con mucho cariño.",image:"images/foto3.jpg"},
+{emoji:"💌",title:"Gracias",type:"message",text:"Gracias por todos los momentos que compartimos, por las risas y por formar parte de mi vida. Eres muy especial para mí."},
+{emoji:"🎬",title:"Nuestro vídeo",type:"video",text:"Un trocito de nosotros.",video:"videos/video2.mp4"},
+{emoji:"🎁",title:"Noche de película",type:"message",text:"Hoy toca elegir película, preparar algo rico y disfrutar de una noche juntos."},
+{emoji:"💝",title:"Cupón de Navidad",type:"coupon",text:"VALE POR: Una tarde entera haciendo lo que tú quieras. ¡Hoy mandas tú!"},
+{emoji:"📸",title:"Mi foto favorita",type:"photo",text:"No necesito una ocasión especial para acordarme de lo mucho que me importas.",image:"images/foto4.jpg"},
+{emoji:"💌",title:"Un secreto",type:"message",text:"Mi parte favorita de muchos días es cuando tengo la oportunidad de compartirlos contigo."},
+{emoji:"🎵",title:"Nuestra banda sonora",type:"song",text:"Una canción para acompañar nuestro diciembre.",url:"https://www.youtube.com/"},
+{emoji:"🎁",title:"Un plan pendiente",type:"message",text:"Tenemos que hacer algo nuevo juntos. Hoy toca elegir una experiencia que recordemos siempre."},
+{emoji:"💝",title:"El último cupón",type:"coupon",text:"VALE POR: Una sorpresa preparada con todo mi cariño. ¡Tendrás que esperar para descubrirla!"},
+{emoji:"🎬",title:"Nuestros recuerdos",type:"video",text:"Un vídeo para recordar algunos de nuestros momentos.",video:"videos/video3.mp4"},
+{emoji:"💌",title:"Casi Navidad",type:"message",text:"Mañana es Navidad y quería recordarte que estoy muy feliz de compartir tantos momentos contigo. Gracias por ser tú."},
+{emoji:"🎄",title:"Feliz Navidad, Livan",type:"message",text:"¡Feliz Navidad, mi Livan! ❤️ Este calendario es solo una pequeña forma de demostrarte lo especial que eres para mí. Espero que hayas disfrutado cada sorpresa, cada recuerdo y cada mensajito. Mi deseo es que sigamos creando muchísimos recuerdos juntos. Te quiero muchísimo. ❤️"}
+];
+
+const calendar=document.getElementById("calendar");
+
+surprises.forEach((item,index)=>{
+ const button=document.createElement("button");
+ button.className="day";
+ button.innerHTML=`🎁 ${index+1}<span>DICIEMBRE</span>`;
+ button.onclick=()=>openModal(index);
+ calendar.appendChild(button);
+});
+
+function openModal(index){
+ const item=surprises[index];
+ document.getElementById("emoji").textContent=item.emoji;
+ document.getElementById("title").textContent=
+ "Día "+(index+1)+" · "+item.title;
+ const body=document.getElementById("body");
+ body.replaceChildren();
+
+ const p=document.createElement("p");
+ p.textContent=item.text;
+ body.appendChild(p);
+
+ if(item.type==="photo"){
+  const img=document.createElement("img");
+  img.src=item.image;
+  img.alt="Nuestro recuerdo";
+  body.appendChild(img);
+ }
+ if(item.type==="video"){
+  const video=document.createElement("video");
+  video.src=item.video;
+  video.controls=true;
+  video.playsInline=true;
+  body.appendChild(video);
+ }
+ if(item.type==="song"){
+  const a=document.createElement("a");
+  a.href=item.url;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.textContent="🎵 Escuchar nuestra canción";
+  body.appendChild(a);
+ }
+ document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+ const modal=document.getElementById("modal");
+ modal.style.display="none";
+ const video=modal.querySelector("video");
+ if(video){video.pause();video.currentTime=0;}
+}
+
+for(let i=0;i<45;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.fontSize=(8+Math.random()*13)+"px";
+ snow.style.animationDuration=(5+Math.random()*10)+"s";
+ snow.style.animationDelay=(Math.random()*10)+"s";
+ document.body.appendChild(snow);
+}
+
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+</script>
 </body>
 </html>
